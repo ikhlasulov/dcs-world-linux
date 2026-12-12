@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#1d3a5c"/>
+      <stop offset="60%" stop-color="#12263d"/>
+      <stop offset="100%" stop-color="#0a1420"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7d9cc4"/>
+      <stop offset="100%" stop-color="#3f5f86"/>
+    </linearGradient>
+    <linearGradient id="jet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f8ff"/>
+      <stop offset="100%" stop-color="#c6d7ec"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="256" r="238" fill="url(#bg)" stroke="url(#ring)" stroke-width="7"/>
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#36557a" stroke-width="1.5" opacity="0.75"/>
+
+  <g stroke="#4a6f9c" stroke-width="1.1" opacity="0.30">
+    <line x1="58" y1="296" x2="454" y2="296"/>
+    <line x1="76" y1="330" x2="436" y2="330"/>
+    <line x1="96" y1="362" x2="416" y2="362"/>
+    <path d="M 70 306 Q 256 274 442 306" fill="none"/>
+    <path d="M 86 344 Q 256 318 426 344" fill="none"/>
+  </g>
+
+  <ellipse cx="256" cy="306" rx="176" ry="34" fill="#e6a24e" opacity="0.10"/>
+
+  <g filter="url(#glow)">
+    <g fill="url(#jet)">
+      <!-- fuselage -->
+      <path d="M256 104 C250 134 247 170 247 204 L247 330 C247 356 251 380 256 396 C261 380 265 356 265 330 L265 204 C265 170 262 134 256 104 Z"/>
+      <!-- wings -->
+      <path d="M247 214 L118 254 L118 270 L247 252 Z"/>
+      <path d="M265 214 L394 254 L394 270 L265 252 Z"/>
+      <!-- engine nacelles -->
+      <rect x="226" y="252" width="19" height="84" rx="9"/>
+      <rect x="267" y="252" width="19" height="84" rx="9"/>
+      <!-- horizontal stabilizers -->
+      <path d="M247 352 L176 378 L176 388 L249 374 Z"/>
+      <path d="M265 352 L336 378 L336 388 L263 374 Z"/>
+      <!-- vertical fin (top view) -->
+      <path d="M256 326 L250 392 L262 392 Z"/>
+      <!-- pitot -->
+      <rect x="254.5" y="84" width="3" height="24" rx="1.5"/>
+    </g>
+  </g>
+
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#6f8cb2" stroke-width="1" opacity="0.28"/>
+</svg>
