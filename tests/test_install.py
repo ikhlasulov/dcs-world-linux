@@ -104,6 +104,7 @@ class InstallValidationTest(unittest.TestCase):
         result = self.run_install("--game", "/nonexistent/dcs", "--dry-run")
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("No such directory", result.stderr)
+        self.assertIn("/nonexistent/dcs", result.stderr)
 
     def test_rejects_destination_inside_game(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
