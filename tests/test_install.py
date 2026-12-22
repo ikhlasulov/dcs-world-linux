@@ -7,6 +7,7 @@ directory with the same required layout.
 from __future__ import annotations
 
 import hashlib
+import os
 import subprocess
 import tempfile
 import unittest
@@ -114,6 +115,23 @@ class InstallValidationTest(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("inside --game", result.stderr)
+
+    def test_rejects_destination_that_resolves_to_home(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            game = make_game(root)
+            real_home = root / "real-home"
+            real_home.mkdir()
+            link_home = root / "link-home"
+            link_home.symlink_to(real_home)
+            env = dict(os.environ, HOME=str(link_home))
+            result = subprocess.run(
+                ["bash", str(INSTALL), "--game", str(game),
+                 "--dest", str(link_home), "--dry-run"],
+                cwd=ROOT, text=True, capture_output=True, check=False, env=env,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Refusing to install", result.stderr)
 
     def test_installer_does_not_write_graphics_settings(self) -> None:
         script = INSTALL.read_text(encoding="utf-8")

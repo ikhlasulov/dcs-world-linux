@@ -200,8 +200,10 @@ validate_game "$GAME_SRC"
 
 [[ -n "$DEST" ]] || die "Empty --dest"
 DEST="$(realpath -m "$DEST")"
+HOME_REAL="$(realpath -m "$HOME")"
+SYSTEM_HOME_REAL="$(realpath -m /home)"
 case "$DEST" in
-    /|/home|"$HOME") die "Refusing to install into $DEST" ;;
+    /|"$SYSTEM_HOME_REAL"|"$HOME_REAL") die "Refusing to install into $DEST" ;;
 esac
 GAME_DIR="$DEST/prefix/drive_c/Games/DCS World"
 SRC_REAL="$(realpath -e "$GAME_SRC")"

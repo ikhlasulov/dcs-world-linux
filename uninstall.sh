@@ -31,8 +31,10 @@ done
 
 [[ -n "$DEST" ]] || { echo "Empty --dest" >&2; exit 2; }
 DEST="$(realpath -m "$DEST")"
+HOME_REAL="$(realpath -m "$HOME")"
+SYSTEM_HOME_REAL="$(realpath -m /home)"
 case "$DEST" in
-    /|/home|"$HOME") echo "Refusing to remove $DEST" >&2; exit 2 ;;
+    /|"$SYSTEM_HOME_REAL"|"$HOME_REAL") echo "Refusing to remove $DEST" >&2; exit 2 ;;
 esac
 
 APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
