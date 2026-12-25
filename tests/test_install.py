@@ -101,6 +101,14 @@ class InstallValidationTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("not a prepared DCS World", result.stderr)
 
+    def test_dry_run_rejects_directory_without_launcher(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            game = make_game(Path(tmp))
+            (game / "bin" / "Launcher.exe").unlink()
+            result = self.run_install("--game", str(game), "--dry-run")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("bin/Launcher.exe", result.stderr)
+
     def test_missing_game_path(self) -> None:
         result = self.run_install("--game", "/nonexistent/dcs", "--dry-run")
         self.assertNotEqual(result.returncode, 0)

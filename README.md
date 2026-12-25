@@ -106,8 +106,9 @@ installation directory is `~/Games/DCSWorld`.
 ```
 
 The installer checks that the directory contains `bin/DCS.exe`,
-`Bazar/`, `Config/graphics.cfg` and `Mods/aircrafts/Su-25T`, and reports
-whether `bin/dcs_protect.dll` is present.
+`bin/Launcher.exe`, `Bazar/`, `Config/graphics.cfg` and
+`Mods/aircrafts/Su-25T`, and reports whether `bin/dcs_protect.dll` is
+present.
 
 ### What the installer does
 

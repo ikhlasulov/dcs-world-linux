@@ -106,9 +106,9 @@ cd dcs-world-linux
 ./install.sh --game /path/to/DCS-World --no-shortcut
 ```
 
-Установщик проверяет, что в каталоге есть `bin/DCS.exe`, `Bazar/`,
-`Config/graphics.cfg` и `Mods/aircrafts/Su-25T`, и сообщает, найден ли
-`bin/dcs_protect.dll`.
+Установщик проверяет, что в каталоге есть `bin/DCS.exe`,
+`bin/Launcher.exe`, `Bazar/`, `Config/graphics.cfg` и
+`Mods/aircrafts/Su-25T`, и сообщает, найден ли `bin/dcs_protect.dll`.
 
 ### Что делает установщик
 

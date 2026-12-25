@@ -46,7 +46,8 @@ unpack archives, run the setup or copy protection files.
 
 Options:
   --game PATH     prepared game directory (contains bin/DCS.exe,
-                  bin/Launcher.exe, Bazar/ and Config/graphics.cfg)
+                  bin/Launcher.exe, Bazar/, Config/graphics.cfg and
+                  Mods/aircrafts/Su-25T)
   --dest PATH     installation directory (default: ${HOME}/Games/DCSWorld)
   --dry-run       validate the game directory and print the plan
   --force         replace an already copied game directory
@@ -125,7 +126,8 @@ validate_game() {
     if [[ -n "$launcher" ]]; then
         echo "    bin/Launcher.exe yes"
     else
-        echo "    bin/Launcher.exe no (DCS.exe will be used directly)"
+        echo "    bin/Launcher.exe MISSING"
+        missing=1
     fi
     if [[ -n "$bazar" ]]; then
         echo "    Bazar/           yes  ($(basename "$bazar"))"
@@ -147,7 +149,7 @@ validate_game() {
     fi
 
     if [[ "$missing" == 1 ]]; then
-        die "This is not a prepared DCS World 1.2.3 directory. Point --game at the folder that contains bin/DCS.exe, Bazar/, Config/graphics.cfg and Mods/aircrafts/Su-25T."
+        die "This is not a prepared DCS World 1.2.3 directory. Point --game at the folder that contains bin/DCS.exe, bin/Launcher.exe, Bazar/, Config/graphics.cfg and Mods/aircrafts/Su-25T."
     fi
 
     if [[ -n "$protect" ]]; then
