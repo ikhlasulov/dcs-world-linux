@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INSTALL = ROOT / "install.sh"
 RUN = ROOT / "run.sh"
+SHORTCUT = ROOT / "scripts" / "make_shortcut.sh"
 
 GRAPHICS_CFG = (
     b"DisplayMode\r\n"
@@ -152,6 +153,34 @@ class InstallValidationTest(unittest.TestCase):
         self.assertIn("for dll in msvcr100 msvcp100 d3dx9_43 d3dcompiler_43", script)
         self.assertIn('WINE_VERSION="9.21"', script)
         self.assertIn('DXVK_VERSION="2.7.1"', script)
+
+
+class ShortcutTest(unittest.TestCase):
+    def test_default_icon_from_destination(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "install"
+            dest.mkdir()
+            (dest / "icon.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            env = dict(
+                os.environ,
+                HOME=str(root / "home"),
+                XDG_DATA_HOME=str(root / "data"),
+                XDG_BIN_HOME=str(root / "bin"),
+            )
+            result = subprocess.run(
+                ["bash", str(SHORTCUT), str(dest)],
+                cwd=ROOT, text=True, capture_output=True, check=False, env=env,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            desktop = root / "data" / "applications" / "dcs-world.desktop"
+            wrapper = root / "bin" / "dcs-world"
+            self.assertTrue(desktop.is_file())
+            self.assertTrue(wrapper.is_file())
+            self.assertIn(f"Exec=\"{dest}/run.sh\"",
+                          desktop.read_text(encoding="utf-8"))
+            self.assertIn(f"exec \"{dest}/run.sh\"",
+                          wrapper.read_text(encoding="utf-8"))
 
 
 class LauncherTest(unittest.TestCase):
