@@ -110,6 +110,28 @@ class InstallValidationTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("bin/Launcher.exe", result.stderr)
 
+    def test_validation_runs_before_install_deps(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / "sudo-called"
+            fake_bin = root / "bin"
+            fake_bin.mkdir()
+            sudo = fake_bin / "sudo"
+            sudo.write_text(f"#!/bin/sh\ntouch '{marker}'\nexit 0\n")
+            sudo.chmod(0o755)
+            env = dict(
+                os.environ,
+                PATH=f"{fake_bin}:{os.environ['PATH']}",
+            )
+            result = subprocess.run(
+                ["bash", str(INSTALL), "--game", str(root),
+                 "--dest", str(root / "dest"), "--dry-run", "--install-deps"],
+                cwd=ROOT, text=True, capture_output=True, check=False, env=env,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("not a prepared DCS World", result.stderr)
+            self.assertFalse(marker.exists())
+
     def test_missing_game_path(self) -> None:
         result = self.run_install("--game", "/nonexistent/dcs", "--dry-run")
         self.assertNotEqual(result.returncode, 0)

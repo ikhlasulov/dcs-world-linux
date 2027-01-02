@@ -184,6 +184,8 @@ missing_deps() {
     printf '%s\n' "${missing[@]:-}"
 }
 
+validate_game "$GAME_SRC"
+
 if [[ "$INSTALL_DEPS" == 1 ]]; then
     install_deps
 fi
@@ -197,8 +199,6 @@ if [[ -n "$MISSING" ]]; then
 Install them with your package manager, or rerun with --install-deps."
     fi
 fi
-
-validate_game "$GAME_SRC"
 
 [[ -n "$DEST" ]] || die "Empty --dest"
 DEST="$(realpath -m "$DEST")"
